@@ -44,6 +44,12 @@ public partial class MainWindow : Window
         if (_characterView?.ViewModel != null)
         {
             _characterView.ViewModel.DungeonEntered += OnDungeonEntered;
+            // Lade zuletzt gespeicherten Charakter
+            var lastChar = CharacterPersistence.Load();
+            if (lastChar != null)
+            {
+                _characterView.ViewModel.CurrentCharacter = lastChar;
+            }
         }
     }
 
@@ -52,6 +58,7 @@ public partial class MainWindow : Window
         if (_characterView?.ViewModel != null)
         {
             _characterView.ViewModel.CurrentCharacter = newPlayer;
+            CharacterPersistence.Save(newPlayer); // Speichern
         }
         // Tab auf Charakter umschalten
         _tabControl.SelectedIndex = 0;

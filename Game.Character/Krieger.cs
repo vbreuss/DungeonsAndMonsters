@@ -1,5 +1,6 @@
 using System;
 using Game.Inventory;
+using System.Text.Json.Serialization;
 
 namespace Game.Character
 {
@@ -8,34 +9,6 @@ namespace Game.Character
     /// </summary>
     public partial class Krieger
     {
-        /// <summary>
-        /// Aktuelle Lebenspunkte des Kriegers.
-        /// </summary>
-        public double Lebenspunkte { get; private set; }
-
-        /// <summary>
-        /// Angriffswert des Kriegers.
-        /// </summary>
-        public int Angriff { get; private set; }
-
-        /// <summary>
-        /// Verteidigungswert des Kriegers.
-        /// </summary>
-        public int Verteidigung { get; private set; }
-
-        /// <summary>
-        /// Aktuelles Level des Kriegers.
-        /// </summary>
-        public int Level { get; private set; }
-
-        /// <summary>
-        /// Aktuelle Erfahrungspunkte des Kriegers.
-        /// </summary>
-        public double Erfahrung { get; private set; }
-
-        public Inventar Inventar { get; }
-        public Ausruestung Ausruestung { get; }
-
         private const double BasisLebenspunkte = 100;
         private const int BasisAngriff = 10;
         private const int BasisVerteidigung = 5;
@@ -43,6 +16,46 @@ namespace Game.Character
         private const double LebenspunkteProLevel = 10;
         private const int AngriffProLevel = 2;
         private const int VerteidigungProLevel = 2;
+
+        [JsonConstructor]
+        public Krieger() // Für Deserialisierung und Tests
+        {
+            Level = 1;
+            Lebenspunkte = BasisLebenspunkte;
+            Angriff = BasisAngriff;
+            Verteidigung = BasisVerteidigung;
+            Erfahrung = 0;
+            Inventar = new Inventar(50);
+            Ausruestung = new Ausruestung();
+        }
+
+        /// <summary>
+        /// Aktuelle Lebenspunkte des Kriegers.
+        /// </summary>
+        public double Lebenspunkte { get; set; }
+
+        /// <summary>
+        /// Angriffswert des Kriegers.
+        /// </summary>
+        public int Angriff { get; set; }
+
+        /// <summary>
+        /// Verteidigungswert des Kriegers.
+        /// </summary>
+        public int Verteidigung { get; set; }
+
+        /// <summary>
+        /// Aktuelles Level des Kriegers.
+        /// </summary>
+        public int Level { get; set; }
+
+        /// <summary>
+        /// Aktuelle Erfahrungspunkte des Kriegers.
+        /// </summary>
+        public double Erfahrung { get; set; }
+
+        public Inventar Inventar { get; set; }
+        public Ausruestung Ausruestung { get; set; }
 
         /// <summary>
         /// Erstellt einen neuen Krieger mit Startwerten.
