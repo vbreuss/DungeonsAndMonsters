@@ -1,4 +1,4 @@
-# Spiel-Konstitution
+# Dungeons and Monsters - Konstitution
 
 ## Grundprinzipien
 
@@ -6,7 +6,7 @@
 Jede Funktionalität wird als eigenständiges Modul entwickelt. Module müssen unabhängig testbar, klar dokumentiert und eindeutig abgegrenzt sein. Vermeide monolithische Strukturen und fördere Wiederverwendbarkeit.
 
 ### II. Benutzeroberfläche & Bedienbarkeit
-Alle Kernfunktionen des Spiels müssen über eine intuitive grafische Benutzeroberfläche (GUI) zugänglich sein. Die Bedienung soll einfach, verständlich und für Desktop-Nutzer optimiert sein.
+Alle Kernfunktionen des Dungeons and Monsters müssen über eine intuitive grafische Benutzeroberfläche (GUI) zugänglich sein. Die Bedienung soll einfach, verständlich und für Desktop-Nutzer optimiert sein.
 
 ### III. Testgetriebene Entwicklung (TDD) (NICHT VERHANDELBAR)
 Vor der Implementierung werden Tests geschrieben und von einem Teammitglied geprüft. Erst wenn die Tests fehlschlagen, wird die Funktionalität implementiert. Der Red-Green-Refactor-Zyklus ist strikt einzuhalten.
@@ -15,11 +15,11 @@ Vor der Implementierung werden Tests geschrieben und von einem Teammitglied gepr
 Integrationstests sind erforderlich bei neuen Modulen, Änderungen an Schnittstellen, Kommunikation zwischen Modulen und bei gemeinsam genutzten Datenstrukturen. Sie stellen sicher, dass das Zusammenspiel der Komponenten fehlerfrei funktioniert.
 
 ### V. Beobachtbarkeit & Einfachheit
-Das Spiel muss über strukturierte Protokollierung (Logging) verfügen, um Fehler und Abläufe nachvollziehbar zu machen. Die Lösung soll so einfach wie möglich gehalten werden (YAGNI-Prinzip). Versionsnummern folgen dem MAJOR.MINOR.PATCH-Schema. Breaking Changes erfordern eine neue Hauptversion.
+Das Spiel "Dungeons and Monsters" muss über strukturierte Protokollierung (Logging) verfügen, um Fehler und Abläufe nachvollziehbar zu machen. Die Lösung soll so einfach wie möglich gehalten werden (YAGNI-Prinzip). Versionsnummern folgen dem MAJOR.MINOR.PATCH-Schema. Breaking Changes erfordern eine neue Hauptversion.
 
 ## Technische Rahmenbedingungen
 
-Das Spiel wird mit einer modernen Desktop-Technologie (z.B. .NET, Qt, Electron) entwickelt. Alle Abhängigkeiten müssen regelmäßig auf Sicherheitslücken geprüft werden. Sensible Daten sind zu schützen und dürfen nicht unverschlüsselt gespeichert werden.
+Das Spiel "Dungeons and Monsters" wird mit einer modernen Desktop-Technologie (z.B. .NET, Qt, Electron) entwickelt. Alle Abhängigkeiten müssen regelmäßig auf Sicherheitslücken geprüft werden. Sensible Daten sind zu schützen und dürfen nicht unverschlüsselt gespeichert werden.
 
 ## Entwicklungsprozess
 
