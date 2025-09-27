@@ -46,10 +46,10 @@ namespace Game.UI.Views
             int? nextRoomId = null;
             Direction? dir = e.Key switch
             {
-                Key.W => Direction.North,
-                Key.D => Direction.East,
-                Key.S => Direction.South,
-                Key.A => Direction.West,
+                Key.W or Key.Up => Direction.North,
+                Key.D or Key.Right => Direction.East,
+                Key.S or Key.Down => Direction.South,
+                Key.A or Key.Left => Direction.West,
                 _ => null
             };
             if (dir.HasValue && currentRoom.DirectionalNeighbors.TryGetValue(dir.Value, out int neighborId))
