@@ -43,24 +43,18 @@ namespace Game.UI.Views
             if (ViewModel.Dungeon == null) return;
             var currentRoom = ViewModel.Dungeon.Rooms.FirstOrDefault(r => r.Id == ViewModel.PlayerRoomId);
             if (currentRoom == null) return;
-            if (!_roomIdToGrid.TryGetValue(currentRoom.Id, out var gridPos)) return;
-            (int x, int y) = gridPos;
             int? nextRoomId = null;
-            (int dx, int dy) = e.Key switch
+            Direction? dir = e.Key switch
             {
-                Key.W => (0, -1),
-                Key.S => (0, 1),
-                Key.A => (-1, 0),
-                Key.D => (1, 0),
-                _ => (0, 0)
+                Key.W => Direction.North,
+                Key.D => Direction.East,
+                Key.S => Direction.South,
+                Key.A => Direction.West,
+                _ => null
             };
-            if (dx != 0 || dy != 0)
+            if (dir.HasValue && currentRoom.DirectionalNeighbors.TryGetValue(dir.Value, out int neighborId))
             {
-                var target = (x + dx, y + dy);
-                if (_gridToRoomId.TryGetValue(target, out int neighborId) && currentRoom.ConnectedRoomIds.Contains(neighborId))
-                {
-                    nextRoomId = neighborId;
-                }
+                nextRoomId = neighborId;
             }
             if (nextRoomId.HasValue)
             {
@@ -77,7 +71,7 @@ namespace Game.UI.Views
             _gridToRoomId.Clear();
             _roomIdToGrid.Clear();
             _roomRandomOffset.Clear();
-            // 2D-Layout: BFS ab Start-Raum, platziere Räume im Gitter
+            // 2D-Layout: BFS ab Start-Raum, platziere Räume im Gitter anhand DirectionalNeighbors
             var startRoom = ViewModel.Dungeon.Rooms.FirstOrDefault(r => r.Type == RoomType.Start) ?? ViewModel.Dungeon.Rooms.FirstOrDefault();
             if (startRoom == null) return;
             var visited = new HashSet<int>();
@@ -86,26 +80,32 @@ namespace Game.UI.Views
             _gridToRoomId[(0, 0)] = startRoom.Id;
             _roomIdToGrid[startRoom.Id] = (0, 0);
             visited.Add(startRoom.Id);
-            // Richtungen: N, E, S, W
-            (int dx, int dy)[] directions = { (0, -1), (1, 0), (0, 1), (-1, 0) };
+            // Richtungsvektoren
+            var dirVectors = new Dictionary<Direction, (int dx, int dy)>
+            {
+                { Direction.North, (0, -1) },
+                { Direction.East, (1, 0) },
+                { Direction.South, (0, 1) },
+                { Direction.West, (-1, 0) }
+            };
             while (queue.Count > 0)
             {
                 var (roomId, x, y) = queue.Dequeue();
                 var room = ViewModel.Dungeon.Rooms.First(r => r.Id == roomId);
-                int dirIdx = 0;
-                foreach (var neighborId in room.ConnectedRoomIds)
+                foreach (var kv in room.DirectionalNeighbors)
                 {
-                    if (visited.Contains(neighborId)) { dirIdx++; continue; }
-                    var (dx, dy) = directions[dirIdx % 4];
+                    var dir = kv.Key;
+                    var neighborId = kv.Value;
+                    if (visited.Contains(neighborId)) continue;
+                    var (dx, dy) = dirVectors[dir];
                     var nx = x + dx;
                     var ny = y + dy;
-                    // Finde freie Nachbarposition
+                    // Finde freie Nachbarposition (falls durch Zyklen schon belegt)
                     while (_gridToRoomId.ContainsKey((nx, ny))) { nx += dx; ny += dy; }
                     _gridToRoomId[(nx, ny)] = neighborId;
                     _roomIdToGrid[neighborId] = (nx, ny);
                     queue.Enqueue((neighborId, nx, ny));
                     visited.Add(neighborId);
-                    dirIdx++;
                 }
             }
             // Mapping von Grid zu Canvas-Koordinaten mit organischem Offset
@@ -116,7 +116,6 @@ namespace Game.UI.Views
             foreach (var kv in _gridToRoomId)
             {
                 var (gx, gy) = kv.Key;
-                // Organischer Offset: zufällig, aber für jeden Raum fixiert (Seed = RaumId)
                 int seed = kv.Value * 1000 + gx * 100 + gy;
                 var rnd = new Random(seed);
                 double ox = rnd.Next(-20, 21);
