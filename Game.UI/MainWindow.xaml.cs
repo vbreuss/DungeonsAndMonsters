@@ -12,6 +12,7 @@ using Game.UI.Views;
 using Game.UI.ViewModels;
 using Game.Character;
 using Game.Dungeon.Models;
+using Game.Data;
 
 namespace Game.UI;
 
@@ -44,6 +45,12 @@ public partial class MainWindow : Window
         if (_characterView?.ViewModel != null)
         {
             _characterView.ViewModel.DungeonEntered += OnDungeonEntered;
+            // Spieler beim Start laden
+            var loadedPlayer = PlayerSaveService.LoadPlayer();
+            if (loadedPlayer != null)
+            {
+                _characterView.ViewModel.CurrentCharacter = loadedPlayer;
+            }
         }
     }
 
@@ -52,6 +59,8 @@ public partial class MainWindow : Window
         if (_characterView?.ViewModel != null)
         {
             _characterView.ViewModel.CurrentCharacter = newPlayer;
+            // Spieler speichern
+            PlayerSaveService.SavePlayer(newPlayer);
         }
         // Tab auf Charakter umschalten
         _tabControl.SelectedIndex = 0;

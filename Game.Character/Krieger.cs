@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using Game.Inventory;
 
 namespace Game.Character
@@ -11,30 +12,39 @@ namespace Game.Character
         /// <summary>
         /// Aktuelle Lebenspunkte des Kriegers.
         /// </summary>
+        [JsonInclude]
         public double Lebenspunkte { get; private set; }
 
         /// <summary>
         /// Angriffswert des Kriegers.
         /// </summary>
+        [JsonInclude]
         public int Angriff { get; private set; }
 
         /// <summary>
         /// Verteidigungswert des Kriegers.
         /// </summary>
+        [JsonInclude]
         public int Verteidigung { get; private set; }
 
         /// <summary>
         /// Aktuelles Level des Kriegers.
         /// </summary>
+        [JsonInclude]
         public int Level { get; private set; }
 
         /// <summary>
         /// Aktuelle Erfahrungspunkte des Kriegers.
         /// </summary>
+        [JsonInclude]
         public double Erfahrung { get; private set; }
 
-        public Inventar Inventar { get; }
-        public Ausruestung Ausruestung { get; }
+        [JsonInclude]
+        public Inventar Inventar { get; private set; }
+        [JsonInclude]
+        public Ausruestung Ausruestung { get; private set; }
+        [JsonInclude]
+        public string Name { get; set; }
 
         private const double BasisLebenspunkte = 100;
         private const int BasisAngriff = 10;
@@ -47,6 +57,19 @@ namespace Game.Character
         /// <summary>
         /// Erstellt einen neuen Krieger mit Startwerten.
         /// </summary>
+        [JsonConstructor]
+        public Krieger(double lebenspunkte, int angriff, int verteidigung, int level, double erfahrung, Inventar inventar, Ausruestung ausruestung, string name)
+        {
+            Lebenspunkte = lebenspunkte;
+            Angriff = angriff;
+            Verteidigung = verteidigung;
+            Level = level;
+            Erfahrung = erfahrung;
+            Inventar = inventar;
+            Ausruestung = ausruestung;
+            Name = name;
+        }
+
         public Krieger(double inventarMaxGewicht = 50)
         {
             Level = 1;
@@ -99,10 +122,5 @@ namespace Game.Character
         public void RuestungAnlegen(Ruestung ruestung) => Ausruestung.RuestungAnlegen(ruestung);
         public void WaffeAblegen() => Ausruestung.WaffeAblegen();
         public void RuestungAblegen() => Ausruestung.RuestungAblegen();
-    }
-
-    public partial class Krieger
-    {
-        public string Name { get; set; } // Name-Property für UI
     }
 }

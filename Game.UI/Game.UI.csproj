@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Game.Character\Game.Character.csproj" />
     <ProjectReference Include="..\Game.Dungeon\Game.Dungeon.csproj" />
+    <ProjectReference Include="..\Game.Data\Game.Data.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

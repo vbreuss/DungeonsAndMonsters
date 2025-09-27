@@ -34,6 +34,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Game.Core\Game.Core.csproj" />
     <ProjectReference Include="..\Game.Character\Game.Character.csproj" />
+    <ProjectReference Include="..\Game.Data\Game.Data.csproj" />
   </ItemGroup>
 
 </Project>
