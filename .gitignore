@@ -1,0 +1,70 @@
+# Build results
+bin/
+obj/
+out/
+build/
+*.exe
+*.dll
+*.app
+*.so
+*.dylib
+*.pdb
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+Desktop.ini
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+*.db
+
+# Visual Studio Code
+.vscode/
+.vs/
+
+# Rider
+.idea/
+
+# NuGet
+*.nupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Test results
+TestResults/
+*.coverage
+*.coveragexml
+*.testresults
+
+# Node/Electron (if applicable)
+node_modules/
+npm-debug.log
+yarn-error.log
+dist/
+.env
+
+# Qt (if applicable)
+*.pro.user
+*.qmake.stash
+*.moc
+*.obj
+*.rcc
+*.qrc
+
+# Backup files
+*~
+*.bak
+*.tmp
