@@ -11,6 +11,7 @@ using System.Windows.Shapes;
 using Game.UI.Views;
 using Game.UI.ViewModels;
 using Game.Character;
+using Game.Dungeon.Models;
 
 namespace Game.UI;
 
@@ -21,6 +22,7 @@ public partial class MainWindow : Window
 {
     private CharacterView _characterView;
     private CreatePlayerView _createPlayerView;
+    private DungeonMapView _dungeonMapView;
     private TabControl _tabControl;
 
     public MainWindow()
@@ -33,10 +35,15 @@ public partial class MainWindow : Window
     {
         _tabControl = (TabControl)Content;
         _characterView = FindTabContent<CharacterView>(_tabControl, 0);
+        _dungeonMapView = FindTabContent<DungeonMapView>(_tabControl, 2);
         _createPlayerView = FindTabContent<CreatePlayerView>(_tabControl, 4);
         if (_createPlayerView != null)
         {
             _createPlayerView.PlayerCreated += OnPlayerCreated;
+        }
+        if (_characterView?.ViewModel != null)
+        {
+            _characterView.ViewModel.DungeonEntered += OnDungeonEntered;
         }
     }
 
@@ -48,6 +55,15 @@ public partial class MainWindow : Window
         }
         // Tab auf Charakter umschalten
         _tabControl.SelectedIndex = 0;
+    }
+
+    private void OnDungeonEntered(DungeonModel dungeon)
+    {
+        if (_dungeonMapView != null)
+        {
+            _dungeonMapView.LoadDungeon(dungeon);
+            _tabControl.SelectedIndex = 2;
+        }
     }
 
     private T FindTabContent<T>(TabControl tabControl, int tabIndex) where T : class

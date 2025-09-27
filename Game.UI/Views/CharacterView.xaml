@@ -12,6 +12,10 @@
             <TextBlock Text="Lebenspunkte: " /><TextBlock Text="{Binding Lebenspunkte}"/>
             <TextBlock Text="Erfahrung: " /><TextBlock Text="{Binding Erfahrung}"/>
             <!-- Weitere Bindings fuer Ausruestung, Effekte etc. -->
+            <Separator Margin="0,10,0,10"/>
+            <Button Content="Dungeon betreten" Command="{Binding EnterDungeonCommand}" Width="150" Margin="0,0,0,5"/>
+            <TextBlock Text="Aktuelles Biome: " FontWeight="Bold"/>
+            <TextBlock Text="{Binding CurrentBiome}"/>
         </StackPanel>
     </GroupBox>
 </UserControl>
