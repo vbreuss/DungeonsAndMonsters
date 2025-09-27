@@ -52,6 +52,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".specify", ".specify", "{C9
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game.Core.Tests", "Game.Core.Tests\Game.Core.Tests.csproj", "{D5047469-D589-430A-A4B5-77B7C627C1E8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game.Character.Tests", "Game.Character.Tests\Game.Character.Tests.csproj", "{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -194,6 +196,18 @@ Global
 		{D5047469-D589-430A-A4B5-77B7C627C1E8}.Release|x64.Build.0 = Release|Any CPU
 		{D5047469-D589-430A-A4B5-77B7C627C1E8}.Release|x86.ActiveCfg = Release|Any CPU
 		{D5047469-D589-430A-A4B5-77B7C627C1E8}.Release|x86.Build.0 = Release|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Debug|x64.Build.0 = Debug|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Debug|x86.Build.0 = Debug|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Release|x64.ActiveCfg = Release|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Release|x64.Build.0 = Release|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Release|x86.ActiveCfg = Release|Any CPU
+		{83B2A7C4-9AA7-4245-AD35-83DD06E139A6}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
