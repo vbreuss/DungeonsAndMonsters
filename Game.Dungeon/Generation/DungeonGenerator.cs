@@ -22,11 +22,23 @@ public class DungeonGenerator : IDungeonGenerator
         };
 
         // Raumtypen festlegen
-        var roomTypes = new List<RoomType> { RoomType.Start, RoomType.Boss };
-        roomTypes.AddRange(Enumerable.Repeat(RoomType.Treasure, 2));
-        roomTypes.AddRange(Enumerable.Repeat(RoomType.Trap, 2));
-        roomTypes.AddRange(Enumerable.Repeat(RoomType.Standard, roomCount - roomTypes.Count));
-        roomTypes = roomTypes.OrderBy(_ => rand.Next()).ToList();
+        // Start- und Bossraum fest an Anfang und Ende
+        int trapCount = (int)Math.Round(roomCount * 0.2);
+        int treasureCount = (int)Math.Round(roomCount * 0.1);
+        int middleRoomCount = roomCount - 2; // ohne Start und Boss
+        trapCount = Math.Min(trapCount, middleRoomCount); // nicht mehr Fallen als mittlere Räume
+        treasureCount = Math.Min(treasureCount, middleRoomCount - trapCount); // nicht mehr Schätze als Rest
+        int standardCount = middleRoomCount - trapCount - treasureCount;
+
+        var middleRoomTypes = new List<RoomType>();
+        middleRoomTypes.AddRange(Enumerable.Repeat(RoomType.Trap, trapCount));
+        middleRoomTypes.AddRange(Enumerable.Repeat(RoomType.Treasure, treasureCount));
+        middleRoomTypes.AddRange(Enumerable.Repeat(RoomType.Standard, standardCount));
+        middleRoomTypes = middleRoomTypes.OrderBy(_ => rand.Next()).ToList();
+
+        var roomTypes = new List<RoomType> { RoomType.Start };
+        roomTypes.AddRange(middleRoomTypes);
+        roomTypes.Add(RoomType.Boss);
 
         // Räume erzeugen
         for (int i = 0; i < roomCount; i++)
@@ -38,12 +50,12 @@ public class DungeonGenerator : IDungeonGenerator
                 Biome = selectedBiome
             };
             // Fallen
-            if (room.Type == RoomType.Trap || rand.NextDouble() < 0.2)
+            if (room.Type == RoomType.Trap)
             {
                 room.Traps.Add(GenerateTrap(selectedBiome, rand));
             }
             // Schatztruhen
-            if (room.Type == RoomType.Treasure || (room.Type != RoomType.Start && rand.NextDouble() < 0.15))
+            if (room.Type == RoomType.Treasure)
             {
                 room.Chest = GenerateChest(selectedBiome, rand);
             }
