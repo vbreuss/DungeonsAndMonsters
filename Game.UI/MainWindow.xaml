@@ -20,5 +20,8 @@
         <TabItem Header="Kampf">
             <views:CombatView />
         </TabItem>
+        <TabItem Header="Spieler erstellen">
+            <views:CreatePlayerView />
+        </TabItem>
     </TabControl>
 </Window>

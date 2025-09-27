@@ -100,4 +100,9 @@ namespace Game.Character
         public void WaffeAblegen() => Ausruestung.WaffeAblegen();
         public void RuestungAblegen() => Ausruestung.RuestungAblegen();
     }
+
+    public partial class Krieger
+    {
+        public string Name { get; set; } // Name-Property für UI
+    }
 }

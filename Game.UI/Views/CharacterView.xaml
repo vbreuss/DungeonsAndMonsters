@@ -7,12 +7,11 @@
              d:DesignHeight="300" d:DesignWidth="400">
     <GroupBox Header="Charakter" Padding="10">
         <StackPanel>
-            <TextBlock Text="Name: [Name]"/>
-            <TextBlock Text="Level: [Level]"/>
-            <TextBlock Text="Lebenspunkte: [HP]"/>
-            <TextBlock Text="Erfahrung: [XP]"/>
-            <TextBlock Text="Ausrustung: [Ausrustung]"/>
-            <TextBlock Text="Status-Effekte: [Effekte]"/>
+            <TextBlock Text="Name: " /><TextBlock Text="{Binding Name}"/>
+            <TextBlock Text="Level: " /><TextBlock Text="{Binding Level}"/>
+            <TextBlock Text="Lebenspunkte: " /><TextBlock Text="{Binding Lebenspunkte}"/>
+            <TextBlock Text="Erfahrung: " /><TextBlock Text="{Binding Erfahrung}"/>
+            <!-- Weitere Bindings fuer Ausruestung, Effekte etc. -->
         </StackPanel>
     </GroupBox>
 </UserControl>
