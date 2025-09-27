@@ -46,6 +46,7 @@ public class Room
     public List<Trap> Traps { get; set; } = new();
     public TreasureChest? Chest { get; set; }
     public List<int> ConnectedRoomIds { get; set; } = new();
+    public List<object> Monsters { get; set; } = new(); // Platz für Monster
 }
 
 public class DungeonModel
