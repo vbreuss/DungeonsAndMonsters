@@ -1,50 +1,32 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Spiel-Konstitution
 
-## Core Principles
+## Grundprinzipien
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Modularität
+Jede Funktionalität wird als eigenständiges Modul entwickelt. Module müssen unabhängig testbar, klar dokumentiert und eindeutig abgegrenzt sein. Vermeide monolithische Strukturen und fördere Wiederverwendbarkeit.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Benutzeroberfläche & Bedienbarkeit
+Alle Kernfunktionen des Spiels müssen über eine intuitive grafische Benutzeroberfläche (GUI) zugänglich sein. Die Bedienung soll einfach, verständlich und für Desktop-Nutzer optimiert sein.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Testgetriebene Entwicklung (TDD) (NICHT VERHANDELBAR)
+Vor der Implementierung werden Tests geschrieben und von einem Teammitglied geprüft. Erst wenn die Tests fehlschlagen, wird die Funktionalität implementiert. Der Red-Green-Refactor-Zyklus ist strikt einzuhalten.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Integrationstests
+Integrationstests sind erforderlich bei neuen Modulen, Änderungen an Schnittstellen, Kommunikation zwischen Modulen und bei gemeinsam genutzten Datenstrukturen. Sie stellen sicher, dass das Zusammenspiel der Komponenten fehlerfrei funktioniert.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Beobachtbarkeit & Einfachheit
+Das Spiel muss über strukturierte Protokollierung (Logging) verfügen, um Fehler und Abläufe nachvollziehbar zu machen. Die Lösung soll so einfach wie möglich gehalten werden (YAGNI-Prinzip). Versionsnummern folgen dem MAJOR.MINOR.PATCH-Schema. Breaking Changes erfordern eine neue Hauptversion.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technische Rahmenbedingungen
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Das Spiel wird mit einer modernen Desktop-Technologie (z.B. .NET, Qt, Electron) entwickelt. Alle Abhängigkeiten müssen regelmäßig auf Sicherheitslücken geprüft werden. Sensible Daten sind zu schützen und dürfen nicht unverschlüsselt gespeichert werden.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Entwicklungsprozess
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Jede Änderung am Code erfordert eine Überprüfung durch mindestens ein weiteres Teammitglied. Alle automatisierten Tests müssen vor dem Merge erfolgreich durchlaufen. Der Build-Prozess prüft Codequalität, Tests und Sicherheitsaspekte. Veröffentlichungen erfolgen nur nach Freigabe durch zwei Teammitglieder.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Diese Konstitution hat Vorrang vor allen anderen Entwicklungsrichtlinien des Spiels. Änderungen an der Konstitution müssen dokumentiert, vom Team mehrheitlich genehmigt und mit einem klaren Migrationsplan versehen werden. Alle Pull Requests und Reviews müssen die Einhaltung dieser Konstitution sicherstellen. Für laufende Entwicklungsrichtlinien ist die Datei `GUIDANCE.md` zu konsultieren.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Verabschiedet**: 2025-09-27 | **Zuletzt geändert**: 2025-09-27
