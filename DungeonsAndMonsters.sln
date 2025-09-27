@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.11018.127 d18.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game.Core", "Game.Core\Game.Core.csproj", "{02219BA7-341F-4338-8223-ABB0F2C436DF}"
 EndProject
@@ -22,6 +22,33 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game.UI", "Game.UI\Game.UI.csproj", "{D139E39E-437E-474F-B1FE-C352C45B5D30}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game.UI.Controls", "Game.UI.Controls\Game.UI.Controls.csproj", "{8F5438C3-8500-4C97-8C7D-C352E3AF54D6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".specify", ".specify", "{C9BD4FF0-88D4-4CEE-9A46-A8DFFB4EA6D7}"
+	ProjectSection(SolutionItems) = preProject
+		.specify\tasks\01_projektstruktur_anlegen.md = .specify\tasks\01_projektstruktur_anlegen.md
+		.specify\tasks\02_build_und_testpipeline.md = .specify\tasks\02_build_und_testpipeline.md
+		.specify\tasks\03_logging_modul.md = .specify\tasks\03_logging_modul.md
+		.specify\tasks\04_basisklassen_schnittstellen_events.md = .specify\tasks\04_basisklassen_schnittstellen_events.md
+		.specify\tasks\05_tdd_setup_und_erste_tests.md = .specify\tasks\05_tdd_setup_und_erste_tests.md
+		.specify\tasks\06_charaktermodul.md = .specify\tasks\06_charaktermodul.md
+		.specify\tasks\07_dungeon_generator.md = .specify\tasks\07_dungeon_generator.md
+		.specify\tasks\08_monster_basis_ki.md = .specify\tasks\08_monster_basis_ki.md
+		.specify\tasks\09_echtzeit_kampfsystem.md = .specify\tasks\09_echtzeit_kampfsystem.md
+		.specify\tasks\10_inventarverwaltung.md = .specify\tasks\10_inventarverwaltung.md
+		.specify\tasks\11_wpf_views.md = .specify\tasks\11_wpf_views.md
+		.specify\tasks\12_drag_and_drop_tooltips.md = .specify\tasks\12_drag_and_drop_tooltips.md
+		.specify\tasks\13_responsives_layout.md = .specify\tasks\13_responsives_layout.md
+		.specify\tasks\14_integrationstests.md = .specify\tasks\14_integrationstests.md
+		.specify\tasks\15_fehlerbehandlung_logging_validierung.md = .specify\tasks\15_fehlerbehandlung_logging_validierung.md
+		.specify\tasks\16_dokumentation.md = .specify\tasks\16_dokumentation.md
+		.specify\tasks\17_code_reviews_refactoring.md = .specify\tasks\17_code_reviews_refactoring.md
+		.specify\tasks\18_modulschnittstellen.md = .specify\tasks\18_modulschnittstellen.md
+		.specify\tasks\19_community_datenformate.md = .specify\tasks\19_community_datenformate.md
+		.specify\tasks\20_modding_api.md = .specify\tasks\20_modding_api.md
+		.specify\tasks\21_testabdeckung.md = .specify\tasks\21_testabdeckung.md
+		.specify\tasks\22_automatisierte_builds.md = .specify\tasks\22_automatisierte_builds.md
+		.specify\tasks\23_konstitution_reviews.md = .specify\tasks\23_konstitution_reviews.md
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -156,5 +183,8 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {46E764F9-A74F-4925-9074-33DE9ABF235D}
 	EndGlobalSection
 EndGlobal
