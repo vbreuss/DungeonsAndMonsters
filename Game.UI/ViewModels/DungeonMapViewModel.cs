@@ -13,6 +13,13 @@ namespace Game.UI.ViewModels
             set { _dungeon = value; OnPropertyChanged(); }
         }
 
+        private int _playerRoomId;
+        public int PlayerRoomId
+        {
+            get => _playerRoomId;
+            set { _playerRoomId = value; OnPropertyChanged(); }
+        }
+
         public DungeonMapViewModel() { }
         public DungeonMapViewModel(DungeonModel dungeon)
         {
