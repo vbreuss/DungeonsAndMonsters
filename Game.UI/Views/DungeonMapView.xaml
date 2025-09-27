@@ -7,7 +7,9 @@
              d:DesignHeight="400" d:DesignWidth="600">
     <GroupBox Header="Dungeon-Karte" Padding="10">
         <Grid>
-            <Canvas x:Name="DungeonCanvas" Focusable="True" Background="#222"/>
+            <ScrollViewer x:Name="DungeonScrollViewer" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Canvas x:Name="DungeonCanvas" Focusable="True" Background="#222" />
+            </ScrollViewer>
         </Grid>
     </GroupBox>
 </UserControl>

@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using Game.UI.ViewModels;
 using Game.Dungeon.Models;
@@ -140,6 +141,11 @@ namespace Game.UI.Views
                 // Zentriere Raum in Zelle
                 _roomPositions[kv.Value] = new Point(x, y);
             }
+            // --- Canvas-Größe setzen ---
+            double canvasWidth = 100 + colOffsets.Last() + colWidths.Last();
+            double canvasHeight = 100 + rowOffsets.Last() + rowHeights.Last();
+            DungeonCanvas.Width = canvasWidth;
+            DungeonCanvas.Height = canvasHeight;
             // --- Korridore (Verbindungen) ---
             foreach (var room in ViewModel.Dungeon.Rooms)
             {
@@ -215,6 +221,78 @@ namespace Game.UI.Views
                 Canvas.SetLeft(ellipse, playerPos.X + w / 2 - 16);
                 Canvas.SetTop(ellipse, playerPos.Y + h / 2 - 16);
                 DungeonCanvas.Children.Add(ellipse);
+
+                // --- Scroll so that player is visible/centered ---
+                this.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (DungeonScrollViewer != null)
+                    {
+                        double playerCenterX = playerPos.X + w / 2;
+                        double playerCenterY = playerPos.Y + h / 2;
+                        double svWidth = DungeonScrollViewer.ViewportWidth;
+                        double svHeight = DungeonScrollViewer.ViewportHeight;
+                        double offsetX = Math.Max(0, playerCenterX - svWidth / 2);
+                        double offsetY = Math.Max(0, playerCenterY - svHeight / 2);
+                        AnimateScrollTo(offsetX, offsetY, 200);
+                    }
+                }), System.Windows.Threading.DispatcherPriority.Background);
+            }
+        }
+
+        private void AnimateScrollTo(double targetX, double targetY, double durationMs = 200)
+        {
+            if (DungeonScrollViewer == null) return;
+            var animX = new DoubleAnimation
+            {
+                From = DungeonScrollViewer.HorizontalOffset,
+                To = targetX,
+                Duration = TimeSpan.FromMilliseconds(durationMs),
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseInOut }
+            };
+            var animY = new DoubleAnimation
+            {
+                From = DungeonScrollViewer.VerticalOffset,
+                To = targetY,
+                Duration = TimeSpan.FromMilliseconds(durationMs),
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseInOut }
+            };
+            animX.Completed += (s, e) => DungeonScrollViewer.ScrollToHorizontalOffset(targetX);
+            animY.Completed += (s, e) => DungeonScrollViewer.ScrollToVerticalOffset(targetY);
+            DungeonScrollViewer.BeginAnimation(ScrollViewerBehavior.HorizontalOffsetProperty, animX);
+            DungeonScrollViewer.BeginAnimation(ScrollViewerBehavior.VerticalOffsetProperty, animY);
+        }
+
+        // Hilfsklasse für animierbare Offsets
+        public static class ScrollViewerBehavior
+        {
+            public static readonly DependencyProperty HorizontalOffsetProperty =
+                DependencyProperty.RegisterAttached(
+                    "HorizontalOffset",
+                    typeof(double),
+                    typeof(ScrollViewerBehavior),
+                    new PropertyMetadata(0.0, OnHorizontalOffsetChanged));
+
+            public static void SetHorizontalOffset(DependencyObject element, double value) => element.SetValue(HorizontalOffsetProperty, value);
+            public static double GetHorizontalOffset(DependencyObject element) => (double)element.GetValue(HorizontalOffsetProperty);
+            private static void OnHorizontalOffsetChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+            {
+                if (d is ScrollViewer sv)
+                    sv.ScrollToHorizontalOffset((double)e.NewValue);
+            }
+
+            public static readonly DependencyProperty VerticalOffsetProperty =
+                DependencyProperty.RegisterAttached(
+                    "VerticalOffset",
+                    typeof(double),
+                    typeof(ScrollViewerBehavior),
+                    new PropertyMetadata(0.0, OnVerticalOffsetChanged));
+
+            public static void SetVerticalOffset(DependencyObject element, double value) => element.SetValue(VerticalOffsetProperty, value);
+            public static double GetVerticalOffset(DependencyObject element) => (double)element.GetValue(VerticalOffsetProperty);
+            private static void OnVerticalOffsetChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+            {
+                if (d is ScrollViewer sv)
+                    sv.ScrollToVerticalOffset((double)e.NewValue);
             }
         }
     }
