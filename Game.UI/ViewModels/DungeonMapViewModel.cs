@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Game.Dungeon.Models;
+using Game.Core;
 
 namespace Game.UI.ViewModels
 {
@@ -13,11 +14,11 @@ namespace Game.UI.ViewModels
             set { _dungeon = value; OnPropertyChanged(); }
         }
 
-        private int _playerRoomId;
-        public int PlayerRoomId
+        private PlayerPosition _playerPosition;
+        public PlayerPosition PlayerPosition
         {
-            get => _playerRoomId;
-            set { _playerRoomId = value; OnPropertyChanged(); }
+            get => _playerPosition;
+            set { _playerPosition = value; OnPropertyChanged(); }
         }
 
         public DungeonMapViewModel() { }

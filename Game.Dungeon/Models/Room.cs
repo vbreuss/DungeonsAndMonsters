@@ -10,6 +10,14 @@ namespace Game.Dungeon.Models
         West = 3
     }
 
+    public class Door
+    {
+        public Direction Direction { get; set; }
+        public int TargetRoomId { get; set; }
+        public int X { get; set; } // Position der Tür im Raum
+        public int Y { get; set; }
+    }
+
     public class Room
     {
         public int Id { get; set; }
@@ -24,5 +32,7 @@ namespace Game.Dungeon.Models
         // --- NEU: Raumgröße ---
         public int Width { get; set; }
         public int Height { get; set; }
+        // --- Türen ---
+        public List<Door> Doors { get; set; } = new List<Door>();
     }
 }
