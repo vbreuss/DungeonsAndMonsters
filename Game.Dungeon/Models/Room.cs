@@ -21,5 +21,8 @@ namespace Game.Dungeon.Models
         // Richtungs-Nachbarn
         public Dictionary<Direction, int> DirectionalNeighbors { get; set; } = new Dictionary<Direction, int>();
         public List<object> Monsters { get; set; } = new(); // Platz für Monster
+        // --- NEU: Raumgröße ---
+        public int Width { get; set; }
+        public int Height { get; set; }
     }
 }

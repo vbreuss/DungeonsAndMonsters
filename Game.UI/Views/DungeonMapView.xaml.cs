@@ -14,12 +14,11 @@ namespace Game.UI.Views
     public partial class DungeonMapView : UserControl
     {
         public DungeonMapViewModel ViewModel { get; private set; } = new DungeonMapViewModel();
-        private const int RoomSize = 50;
-        private const int RoomSpacing = 80;
+        private const double RoomScale = 0.5; // 1.0 = 1px pro Unit, 0.5 = 1px pro 2 Units
+        private const int MinRoomSpacing = 40; // Mindestabstand zwischen Räumen
         private Dictionary<int, Point> _roomPositions = new();
         private Dictionary<(int x, int y), int> _gridToRoomId = new();
         private Dictionary<int, (int x, int y)> _roomIdToGrid = new();
-        private Dictionary<int, Point> _roomRandomOffset = new();
         private Random _rnd = new Random(42); // Fester Seed für reproduzierbare Karten
 
         public DungeonMapView()
@@ -70,7 +69,6 @@ namespace Game.UI.Views
             _roomPositions.Clear();
             _gridToRoomId.Clear();
             _roomIdToGrid.Clear();
-            _roomRandomOffset.Clear();
             // 2D-Layout: BFS ab Start-Raum, platziere Räume im Gitter anhand DirectionalNeighbors
             var startRoom = ViewModel.Dungeon.Rooms.FirstOrDefault(r => r.Type == RoomType.Start) ?? ViewModel.Dungeon.Rooms.FirstOrDefault();
             if (startRoom == null) return;
@@ -108,36 +106,59 @@ namespace Game.UI.Views
                     visited.Add(neighborId);
                 }
             }
-            // Mapping von Grid zu Canvas-Koordinaten mit organischem Offset
-            int minX = _gridToRoomId.Keys.Min(p => p.x);
-            int minY = _gridToRoomId.Keys.Min(p => p.y);
-            int offsetX = -minX;
-            int offsetY = -minY;
+            // --- Raumgrößen und Positionen berechnen ---
+            // Bestimme für jede Grid-Position die maximale Raumgröße in X/Y Richtung
+            var gridRoomSizes = new Dictionary<(int x, int y), (double w, double h)>();
             foreach (var kv in _gridToRoomId)
             {
-                var (gx, gy) = kv.Key;
-                int seed = kv.Value * 1000 + gx * 100 + gy;
-                var rnd = new Random(seed);
-                double ox = rnd.Next(-20, 21);
-                double oy = rnd.Next(-20, 21);
-                var pos = new Point(50 + (gx + offsetX) * RoomSpacing + ox, 50 + (gy + offsetY) * RoomSpacing + oy);
-                _roomPositions[kv.Value] = pos;
-                _roomRandomOffset[kv.Value] = new Point(ox, oy);
+                var room = ViewModel.Dungeon.Rooms.First(r => r.Id == kv.Value);
+                double w = Math.Max(room.Width * RoomScale, 80); // Mindestens 80px breit
+                double h = Math.Max(room.Height * RoomScale, 80); // Mindestens 80px hoch
+                gridRoomSizes[kv.Key] = (w, h);
             }
-            // Türen (Verbindungen)
+            // Berechne die Offsets für jede Grid-Position, sodass Räume nicht überlappen
+            // Schritt 1: Spaltenbreiten und Zeilenhöhen bestimmen
+            var allX = _gridToRoomId.Keys.Select(k => k.x).Distinct().OrderBy(x => x).ToList();
+            var allY = _gridToRoomId.Keys.Select(k => k.y).Distinct().OrderBy(y => y).ToList();
+            var colWidths = allX.Select(x => gridRoomSizes.Where(kv => kv.Key.x == x).Max(kv => kv.Value.w)).ToList();
+            var rowHeights = allY.Select(y => gridRoomSizes.Where(kv => kv.Key.y == y).Max(kv => kv.Value.h)).ToList();
+            // Schritt 2: Kumulative Offsets berechnen
+            var colOffsets = new List<double> { 0 };
+            for (int i = 1; i < colWidths.Count; i++)
+                colOffsets.Add(colOffsets[i - 1] + colWidths[i - 1] + MinRoomSpacing);
+            var rowOffsets = new List<double> { 0 };
+            for (int i = 1; i < rowHeights.Count; i++)
+                rowOffsets.Add(rowOffsets[i - 1] + rowHeights[i - 1] + MinRoomSpacing);
+            // Schritt 3: Raum-Positionen berechnen
+            foreach (var kv in _gridToRoomId)
+            {
+                int col = allX.IndexOf(kv.Key.x);
+                int row = allY.IndexOf(kv.Key.y);
+                var (w, h) = gridRoomSizes[kv.Key];
+                double x = 50 + colOffsets[col];
+                double y = 50 + rowOffsets[row];
+                // Zentriere Raum in Zelle
+                _roomPositions[kv.Value] = new Point(x, y);
+            }
+            // --- Korridore (Verbindungen) ---
             foreach (var room in ViewModel.Dungeon.Rooms)
             {
                 var from = _roomPositions[room.Id];
+                double fromW = Math.Max(room.Width * RoomScale, 80);
+                double fromH = Math.Max(room.Height * RoomScale, 80);
                 foreach (var toId in room.ConnectedRoomIds)
                 {
                     if (_roomPositions.TryGetValue(toId, out var to) && room.Id < toId)
                     {
+                        var toRoom = ViewModel.Dungeon.Rooms.First(r => r.Id == toId);
+                        double toW = Math.Max(toRoom.Width * RoomScale, 80);
+                        double toH = Math.Max(toRoom.Height * RoomScale, 80);
                         var door = new Line
                         {
-                            X1 = from.X + RoomSize / 2,
-                            Y1 = from.Y + RoomSize / 2,
-                            X2 = to.X + RoomSize / 2,
-                            Y2 = to.Y + RoomSize / 2,
+                            X1 = from.X + fromW / 2,
+                            Y1 = from.Y + fromH / 2,
+                            X2 = to.X + toW / 2,
+                            Y2 = to.Y + toH / 2,
                             Stroke = Brushes.SandyBrown,
                             StrokeThickness = 8,
                             Opacity = 0.5
@@ -146,14 +167,16 @@ namespace Game.UI.Views
                     }
                 }
             }
-            // Räume
+            // --- Räume zeichnen ---
             foreach (var room in ViewModel.Dungeon.Rooms)
             {
                 var pos = _roomPositions[room.Id];
+                double w = Math.Max(room.Width * RoomScale, 80);
+                double h = Math.Max(room.Height * RoomScale, 80);
                 var rect = new Rectangle
                 {
-                    Width = RoomSize,
-                    Height = RoomSize,
+                    Width = w,
+                    Height = h,
                     Fill = room.Id == ViewModel.PlayerRoomId ? Brushes.LightGreen : Brushes.Gray,
                     Stroke = Brushes.Black,
                     StrokeThickness = 2,
@@ -168,26 +191,29 @@ namespace Game.UI.Views
                     Text = room.Type.ToString(),
                     Foreground = Brushes.Black,
                     FontWeight = FontWeights.Bold,
-                    FontSize = 12
+                    FontSize = 16
                 };
-                Canvas.SetLeft(label, pos.X + 5);
-                Canvas.SetTop(label, pos.Y + RoomSize / 2 - 8);
+                Canvas.SetLeft(label, pos.X + 10);
+                Canvas.SetTop(label, pos.Y + h / 2 - 12);
                 DungeonCanvas.Children.Add(label);
             }
-            // Spieler
+            // --- Spieler ---
             if (_roomPositions.TryGetValue(ViewModel.PlayerRoomId, out var playerPos))
             {
+                var playerRoom = ViewModel.Dungeon.Rooms.First(r => r.Id == ViewModel.PlayerRoomId);
+                double w = Math.Max(playerRoom.Width * RoomScale, 80);
+                double h = Math.Max(playerRoom.Height * RoomScale, 80);
                 var ellipse = new Ellipse
                 {
-                    Width = 24,
-                    Height = 24,
+                    Width = 32,
+                    Height = 32,
                     Fill = Brushes.Blue,
                     Stroke = Brushes.White,
                     StrokeThickness = 2,
                     Opacity = 0.9
                 };
-                Canvas.SetLeft(ellipse, playerPos.X + RoomSize / 2 - 12 + 10);
-                Canvas.SetTop(ellipse, playerPos.Y + RoomSize / 2 - 12 + 20);
+                Canvas.SetLeft(ellipse, playerPos.X + w / 2 - 16);
+                Canvas.SetTop(ellipse, playerPos.Y + h / 2 - 16);
                 DungeonCanvas.Children.Add(ellipse);
             }
         }

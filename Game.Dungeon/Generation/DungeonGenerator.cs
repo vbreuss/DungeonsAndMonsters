@@ -10,6 +10,8 @@ public interface IDungeonGenerator
 public class DungeonGenerator : IDungeonGenerator
 {
     private static readonly Random _random = new();
+    // Spielergröße als Konstante (kann ggf. angepasst werden)
+    private const int PlayerSize = 10;
 
     public DungeonModel Generate(int seed, int roomCount = 10, BiomeType? biome = null)
     {
@@ -42,11 +44,17 @@ public class DungeonGenerator : IDungeonGenerator
         // Räume erzeugen
         for (int i = 0; i < roomCount; i++)
         {
+            // Zufällige Raumgröße (20-50x Spielergröße)
+            int width = rand.Next(20 * PlayerSize, 51 * PlayerSize);
+            int height = rand.Next(20 * PlayerSize, 51 * PlayerSize);
+
             var room = new Room
             {
                 Id = i,
                 Type = roomTypes[i],
-                Biome = selectedBiome
+                Biome = selectedBiome,
+                Width = width,
+                Height = height
             };
             if (room.Type == RoomType.Trap)
             {
